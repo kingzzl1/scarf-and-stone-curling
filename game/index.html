@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scarf &amp; Stone — Championship Curling</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(1200px 700px at 50% -10%, #1d3a5f 0%, #0b1a2e 55%, #060f1c 100%);
+    color: #eaf4ff; min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+    padding: 14px 10px 20px; user-select: none;
+  }
+  h1 { font-size: 26px; letter-spacing: .14em; font-weight: 800; }
+  h1 .scarf { color: #ff4757; }
+  .tagline { color: #9fc3e8; font-size: 13px; margin: 2px 0 10px; letter-spacing: .06em; }
+  #wrap { position: relative; width: min(1180px, 98vw); }
+  canvas {
+    width: 100%; display: block; border-radius: 14px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.55), 0 0 0 3px rgba(140,190,240,.25);
+    cursor: crosshair; background: #dceefb;
+  }
+  #bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center;
+    margin-top: 12px;
+  }
+  button {
+    font: inherit; font-size: 14px; font-weight: 600; color: #eaf4ff;
+    background: linear-gradient(180deg, #2b5d8f, #1c4066); border: 1px solid #4d84b8;
+    border-radius: 999px; padding: 7px 16px; cursor: pointer;
+  }
+  button:hover { filter: brightness(1.18); }
+  button.on { background: linear-gradient(180deg, #ff5a6a, #d92b3a); border-color: #ff8a94; }
+  button:disabled { opacity: .45; cursor: default; filter: none; }
+  .hint { color: #9fc3e8; font-size: 13px; text-align: center; margin-top: 9px; line-height: 1.55; max-width: 980px; }
+  .hint b { color: #eaf4ff; }
+  kbd {
+    background: #16324f; border: 1px solid #3d6a96; border-bottom-width: 2px;
+    border-radius: 5px; padding: 0 6px; font-family: inherit; font-size: 12px;
+  }
+</style>
+</head>
+<body>
+  <h1>SCARF <span class="scarf">&amp;</span> STONE</h1>
+  <div class="tagline">CHAMPIONSHIP CURLING · 10 ENDS · YOU (RED) vs THE HOUSE TEAM (BLUE)</div>
+  <div id="wrap"><canvas id="game" width="1180" height="560"></canvas></div>
+  <div id="bar">
+    <button id="shot-draw" class="on">Draw</button>
+    <button id="shot-guard">Guard</button>
+    <button id="shot-takeout">Takeout</button>
+    <button id="spin-left">&#8634; In-turn</button>
+    <button id="spin-right" class="on">Out-turn &#8635;</button>
+    <button id="sweep-btn">SWEEP! (hold)</button>
+    <button id="new-match">New match</button>
+    <button id="sound-btn">Sound: on</button>
+  </div>
+  <p class="hint">
+    <b>Aim</b> with the mouse &middot; <b>hold &amp; release</b> (or <kbd>Space</kbd>) to set weight and deliver &middot;
+    while your stone slides, <b>wiggle the mouse / hold SWEEP</b> to brush: sweeping makes it run farther and straighter &middot;
+    spin bends the stone late &middot; closest stone to the button scores, hammer throws last.
+  </p>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
