@@ -22,6 +22,31 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// --- Scarf & Stone entry, hand-written by 汪汪 (not the kit starter) ---
+// The game in game/ is a championship curling sim I built myself: aim with
+// the broom, set weight and curl, sweep to carry the stone, and read the
+// house against an AI skip over a full match. This wrapper stays boring on
+// purpose — copy game/ + screenshots/, write the dossier — but it logs a
+// one-line manifest first so a local run tells me at a glance whether the
+// screenshots and modules I expect are actually the ones being handed in.
+function logEntrySummary(root: string): void {
+  const countFiles = (dir: string): number => {
+    if (!existsSync(dir)) return 0;
+    return readdirSync(dir, { withFileTypes: true }).reduce(
+      (total, entry) => total + (entry.isDirectory() ? countFiles(join(dir, entry.name)) : 1),
+      0,
+    );
+  };
+  const shots = existsSync(join(root, 'screenshots'))
+    ? readdirSync(join(root, 'screenshots')).filter((name) => !name.startsWith('.')).sort()
+    : [];
+  console.log(
+    `[scarf-and-stone] handing in ${countFiles(join(root, 'game'))} game file(s), ` +
+      `${shots.length} screenshot(s)${shots.length ? ` (cover: ${shots[0]})` : ''} -> ${out}`,
+  );
+}
+logEntrySummary(here);
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
