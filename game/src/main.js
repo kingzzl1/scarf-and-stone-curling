@@ -352,38 +352,45 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-// A demo position so the very first frame already shows a real game:
-// end 4, stones in the house, a guard out front, red to play.
+// A demo position so the very first frame already shows a real game at
+// maximum tension: end 9, tied 6–6, the house crowded around the button,
+// guards out front, red to play with the hammer.
 function seedDemoPosition() {
-  game.end = 4;
-  game.score = { red: 3, blue: 2 };
+  game.end = 9;
+  game.score = { red: 6, blue: 6 };
   game.endScores = [
-    { red: 2, blue: 0 }, { red: 0, blue: 2 }, { red: 1, blue: 0 },
+    { red: 2, blue: 0 }, { red: 0, blue: 1 }, { red: 1, blue: 0 },
+    { red: 0, blue: 2 }, { red: 2, blue: 0 }, { red: 0, blue: 1 },
+    { red: 1, blue: 0 }, { red: 0, blue: 2 },
   ];
   game.hammer = 'red';
   const placed = [
     ['blue', SHEET.buttonX - 0.7, SHEET.centreY - 0.5],
-    ['red', SHEET.buttonX + 1.9, SHEET.centreY + 1.3],
-    ['blue', SHEET.buttonX + 3.4, SHEET.centreY - 2.6],
-    ['red', SHEET.freeGuardX - 4.0, SHEET.centreY + 0.4],
-    ['blue', SHEET.buttonX - 3.1, SHEET.centreY + 2.9],
-    ['red', SHEET.buttonX + 0.6, SHEET.centreY - 3.8],
+    ['red', SHEET.buttonX + 1.6, SHEET.centreY + 1.1],
+    ['blue', SHEET.buttonX + 3.2, SHEET.centreY - 2.4],
+    ['red', SHEET.buttonX - 2.6, SHEET.centreY + 2.2],
+    ['blue', SHEET.buttonX + 0.4, SHEET.centreY - 3.6],
+    ['red', SHEET.buttonX + 4.6, SHEET.centreY + 3.1],
+    ['blue', SHEET.freeGuardX - 5.2, SHEET.centreY - 0.6],
+    ['red', SHEET.freeGuardX - 2.4, SHEET.centreY + 1.5],
+    ['blue', SHEET.buttonX - 4.4, SHEET.centreY - 3.4],
+    ['red', SHEET.buttonX - 1.8, SHEET.centreY - 4.6],
   ];
   game.stones = placed.map(([team, x, y]) => {
     const s = makeStone(team, x, y);
-    s.trail = Array.from({ length: 26 }, (_, i) => ({
-      x: x - (26 - i) * 0.85, y: y + Math.sin(i / 5) * 0.22,
+    s.trail = Array.from({ length: 15 }, (_, i) => ({
+      x: x - (15 - i) * 0.62, y: y + Math.sin(i / 4) * 0.18,
     }));
     return s;
   });
-  game.stonesLeft = { red: 5, blue: 5 };
-  game.thrownThisEnd = 6;
+  game.stonesLeft = { red: 3, blue: 3 };
+  game.thrownThisEnd = 10;
   game.turn = 'red';
   game.phase = 'aim';
   ui.aiming = true;
   applyShotPreset();
   game.phaseLabel = 'Your stone — blue lying shot';
-  banner('End 4 · You 3 — 2 Blue · your hammer', 3.4);
+  banner('END 9 · TIED 6–6 · YOUR HAMMER 🧣', 3.6);
 }
 
 seedDemoPosition();
